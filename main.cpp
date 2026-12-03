@@ -1,38 +1,13 @@
 #include <iostream>
 #include <string>
+#include "argument-parsing.cpp"
 
 int main(int argc, char* argv[]) {
-    for(int i = 1; i < argc; i++){
-        std::string arg = argv[i];
+    int return_val = 0;
+    for(int i = 1; i < argc; ++i) {
+        argument_parsing::Argument arg = argument_parsing::get_argument(argv[i]);
 
-
-        if(arg.substr(0,2) == "--"){
-            if(arg == "--help" || arg == " "){
-                std::cout << "Usage: elf-sentinel [options] filepath\n";
-                return 0;
-            }
-            else if(arg == "--version"){
-                std::cout << "elf-sentinel Version 1.0.0\n";
-                return 0;
-            }
-            else if(arg == "--json"){
-                std::cout << "Nothing to output yet.\n";
-            }
-            else if(arg == "--gui"){
-                std::cout << "GUI mode is not yet implemented.\n";
-            }
-
-            else{
-                std::cout << "Unknown option: " << arg.substr(2) << "\n";
-                std::cout << "Use --help or -h for usage information.\n";
-                return 1;
-            }
-        }
-        
-        else{
-            std::cout << "Processing " << arg << "\n";
-            break;
-        }
+        return_val = argument_parsing::argument_response(arg, argv, argc, i);
     }
-    return 0;
+    return return_val;
 }
